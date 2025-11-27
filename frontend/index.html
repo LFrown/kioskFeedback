@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ESG Centre Feedback - Republic Polytechnic</title>
+    
+    <!-- Include navigation system -->
+    <script src="js/screen-flow.js"></script>
+    <script src="js/navigation.js"></script>
+    
+<style>
+        /* ===== MOBILE-FIRST BASE STYLES ===== */
+        /* These styles apply to ALL screen sizes first */
+
+        :root {
+            --primary-green: #2ecc71;
+            --dark-green: #27ae60;
+            --darker-green: #1a5f23;
+            --rp-red: #E41E26;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --background: #ecf0f1;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 15px;
+            min-height: 100vh;
+            touch-action: manipulation;
+            -webkit-text-size-adjust: 100%;
+            /* Remove old background properties */
+        }
+
+        /* NEW: Responsive background overlay system */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: opacity 0.5s ease;
+        }
+
+        .desktop-overlay {
+            background-image: url('assets/backgrounds/desktopschoolimage.png');
+            opacity: 1; /* Default to visible for desktop */
+        }
+
+        .mobile-overlay {
+            background-image: url('assets/backgrounds/mobileschoolimage.png');
+            opacity: 0; /* Default to hidden */
+        }
+
+        .screen {
+            display: none;
+            background: var(--white);
+            padding: 25px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 100%;
+            margin: 15px auto;
+            min-height: auto;
+            position: relative;
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: var(--darker-green);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        p {
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        /* Mobile-optimized buttons */
+        .btn {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 8px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(46, 204, 113, 0.3);
+            width: 100%;
+            min-height: 44px; /* Minimum touch target */
+            display: block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            box-shadow: 0 3px 10px rgba(149, 165, 166, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 5px 15px rgba(149, 165, 166, 0.4);
+        }
+
+        /* Mobile-optimized form elements */
+        .form-group {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1em;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px; /* Prevents zoom on iOS */
+            transition: all 0.3s ease;
+            font-family: inherit;
+            min-height: 44px; /* Better touch targets */
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary-green);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Mobile-optimized rating stars */
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .star {
+            font-size: 2.2em;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .star:hover {
+            transform: scale(1.1);
+        }
+
+        .star.active {
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255,215,0,0.5);
+        }
+
+        /* UPDATED: Consent boxes for new logic */
+        .consent-box {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .consent-box:hover {
+            border-color: var(--primary-green);
+        }
+
+        .consent-checkbox {
+            margin: 15px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .consent-checkbox input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-top: 0;
+            accent-color: var(--primary-green);
+        }
+
+        .consent-text {
+            flex: 1;
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .consent-title {
+            color: var(--darker-green);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 8px;
+        }
+
+        /* Required field indicator */
+        .required {
+            color: var(--rp-red);
+            font-weight: bold;
+        }
+
+        /* Error message styling */
+        .error-message {
+            color: var(--rp-red);
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* ===== CAMERA CENTERING FIXES ===== */
+        .camera-container {
+            text-align: center;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .permission-granted {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px auto;
+            font-weight: 600;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        #videoElement {
+            width: 100%;
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            /* Center the video */
+            margin: 0 auto;
+            display: block;
+        }
+
+        #countdown {
+            font-size: 3.5em;
+            text-align: center;
+            margin: 20px auto;
+            color: var(--primary-green);
+            display: none;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        .photo-preview {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 10px auto;
+            display: none;
+            /* Center the preview */
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .composite-result {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            margin: 15px auto;
+            display: none;
+            /* Center the final result */
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Center photo controls */
+        #photoControls {
+            text-align: center;
+            width: 100%;
+        }
+
+        #photoControls p {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        #startCameraBtn {
+            margin: 0 auto;
+        }
+
+        /* Mobile-optimized QR section */
+        .qr-section {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 12px;
+            border: 2px dashed var(--primary-green);
+        }
+
+        .qr-section img {
+            max-width: 150px;
+            margin: 10px auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* Button groups for mobile */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        /* ===== OVERLAY SELECTION STYLES ===== */
+        .overlay-selection {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            text-align: center;
+        }
+
+        .overlay-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 20px auto;
+            justify-content: center;
+            max-width: 800px;
+        }
+
+        .overlay-option {
+            cursor: pointer;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            transition: all 0.3s ease;
+            text-align: center;
+            background: white;
+            /* Center the content */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .overlay-option.selected {
+            border-color: var(--primary-green);
+            background: #e8f5e8;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+        }
+
+        .overlay-preview-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .overlay-preview-placeholder {
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7em;
+            margin-bottom: 8px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .overlay-name {
+            font-size: 0.8em;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .selected-overlay-preview {
+            text-align: center;
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid var(--primary-green);
+            max-width: 400px;
+        }
+
+        .selected-overlay-preview p {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--darker-green);
+            text-align: center;
+        }
+
+        /* Center the processed result section */
+        #processedResult {
+            text-align: center;
+            display: none;
+            width: 100%;
+        }
+
+        #processedResult h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Center processing message */
+        #processingMessage {
+            text-align: center;
+            margin: 20px auto;
+        }
+
+        #processingMessage p {
+            text-align: center;
+        }
+
+        /* Center the buttons in processed result */
+        #processedButtons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin: 20px auto;
+        }
+
+        #processedButtons .btn-group {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* ===== MOBILE-ONLY OPTIMIZATIONS ===== */
+        @media (max-width: 767px) {
+            /* Mobile background */
+            .desktop-overlay {
+                opacity: 0;
+            }
+            
+            .mobile-overlay {
+                opacity: 1;
+            }
+
+            body {
+                padding: 10px 8px;
+            }
+
+            .screen {
+                padding: 20px 15px;
+                margin: 8px auto;
+                border-radius: 12px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+                margin-bottom: 15px;
+            }
+
+            h2 {
+                font-size: 1.2em;
+                margin-bottom: 12px;
+            }
+
+            p {
+                font-size: 0.9em;
+                margin-bottom: 12px;
+            }
+
+            /* Smaller buttons */
+            .btn {
+                padding: 12px 16px;
+                font-size: 14px;
+                margin: 6px 0;
+                min-height: 40px;
+                border-radius: 8px;
+            }
+
+            /* Smaller form elements */
+            .form-group {
+                margin: 15px 0;
+            }
+
+            input, textarea, select {
+                padding: 12px;
+                font-size: 14px;
+                min-height: 40px;
+                border-radius: 8px;
+            }
+
+            textarea {
+                min-height: 100px;
+            }
+
+            /* Smaller rating stars */
+            .rating-stars {
+                gap: 6px;
+                margin: 15px 0;
+            }
+
+            .star {
+                font-size: 1.8em;
+                min-width: 36px;
+                min-height: 36px;
+            }
+
+            /* Compact consent boxes */
+            .consent-box {
+                padding: 12px;
+                margin: 12px 0;
+                border-radius: 10px;
+            }
+
+            .consent-title {
+                font-size: 1em;
+                margin-bottom: 8px;
+            }
+
+            .consent-text {
+                font-size: 0.85em;
+            }
+
+            .consent-checkbox {
+                gap: 8px;
+            }
+
+            .consent-checkbox input[type="checkbox"] {
+                width: 18px;
+                height: 18px;
+            }
+
+            /* Compact camera section */
+            .camera-container {
+                margin: 15px 0;
+            }
+
+            #countdown {
+                font-size: 2.8em;
+                margin: 15px 0;
+            }
+
+            /* Compact QR section */
+            .qr-section {
+                margin-top: 15px;
+                padding: 12px;
+            }
+
+            .qr-section img {
+                max-width: 120px;
+            }
+
+            .qr-section h3 {
+                font-size: 1.1em;
+            }
+
+            .qr-section p {
+                font-size: 0.8em;
+            }
+
+            /* Tighter button groups */
+            .btn-group {
+                gap: 8px;
+                margin: 15px 0;
+            }
+
+            /* Smaller thank you screen elements */
+            .thank-you-message div[style*="font-size: 4em"] {
+                font-size: 3em !important;
+                margin: 20px 0 !important;
+            }
+
+            /* Welcome screen adjustments */
+            #welcomeScreen p[style*="font-size: 1.3em"] {
+                font-size: 1.1em !important;
+                margin-bottom: 20px !important;
+            }
+
+            /* Smaller labels */
+            label {
+                font-size: 0.9em;
+                margin-bottom: 6px;
+            }
+
+            /* Smaller small text */
+            small {
+                font-size: 0.75em;
+            }
+
+            /* Overlay selection mobile optimizations */
+            .overlay-options {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 10px;
+                margin: 15px auto;
+                max-width: 95%;
+            }
+
+            .overlay-option {
+                padding: 8px;
+            }
+
+            .overlay-preview-placeholder {
+                width: 70px;
+                height: 50px;
+                font-size: 0.6em;
+            }
+
+            .overlay-name {
+                font-size: 0.75em;
+            }
+
+            .overlay-selection {
+                margin: 15px 0;
+                padding: 12px;
+            }
+
+            #processedButtons .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            #processedButtons .btn-group .btn {
+                width: 100%;
+            }
+        }
+
+        /* ===== SMALL MOBILE CENTERING FIXES ===== */
+        @media (max-width: 380px) {
+            body {
+                padding: 8px 5px;
+            }
+
+            .screen {
+                padding: 15px 10px;
+                margin: 5px auto;
+            }
+
+            h1 {
+                font-size: 1.3em;
+            }
+
+            .btn {
+                padding: 10px 14px;
+                font-size: 13px;
+                min-height: 38px;
+            }
+
+            .star {
+                font-size: 1.6em;
+                min-width: 32px;
+                min-height: 32px;
+            }
+
+            .qr-section img {
+                max-width: 100px;
+            }
+
+            .camera-container {
+                margin: 10px 0;
+            }
+            
+            #videoElement {
+                max-width: 100%;
+            }
+            
+            .overlay-options {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                margin: 10px auto;
+                max-width: 100%;
+            }
+            
+            .overlay-option {
+                padding: 8px;
+            }
+            
+            .selected-overlay-preview {
+                margin: 10px auto;
+                max-width: 100%;
+            }
+            
+            #processedButtons {
+                margin: 15px auto;
+            }
+            
+            #processedButtons .btn {
+                width: 100%;
+                max-width: none;
+            }
+        }
+
+        /* ===== DESKTOP ENHANCEMENTS ===== */
+        /* These only apply on larger screens */
+
+        @media (min-width: 768px) {
+            /* Desktop background */
+            .desktop-overlay {
+                opacity: 1;
+            }
+            
+            .mobile-overlay {
+                opacity: 0;
+            }
+
+            body {
+                padding: 20px;
+            }
+            
+            .screen {
+                padding: 40px;
+                border-radius: 20px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+                max-width: 900px;
+                margin: 20px auto;
+                min-height: 600px;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+                margin-bottom: 30px;
+            }
+            
+            h2 {
+                font-size: 1.8em;
+                margin-bottom: 20px;
+            }
+            
+            p {
+                font-size: 1.1em;
+                margin-bottom: 20px;
+            }
+            
+            .btn {
+                padding: 18px 35px;
+                font-size: 18px;
+                margin: 10px;
+                width: auto;
+                display: inline-block;
+                min-height: auto;
+            }
+            
+            .btn-group {
+                flex-direction: row;
+                gap: 15px;
+                margin: 25px 0;
+            }
+            
+            .btn-group .btn {
+                width: auto;
+                margin: 10px;
+            }
+            
+            .form-group {
+                margin: 25px 0;
+            }
+            
+            input, textarea, select {
+                padding: 15px;
+                font-size: 16px;
+                border-radius: 12px;
+                min-height: auto;
+            }
+            
+            textarea {
+                min-height: 120px;
+            }
+            
+            .rating-stars {
+                gap: 15px;
+                margin: 30px 0;
+            }
+            
+            .star {
+                font-size: 3em;
+                min-width: auto;
+                min-height: auto;
+            }
+            
+            .consent-box {
+                padding: 25px;
+                margin: 25px 0;
+                border-radius: 15px;
+            }
+            
+            .consent-checkbox {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .consent-checkbox input[type="checkbox"] {
+                margin-top: 3px;
+            }
+            
+            .consent-text {
+                font-size: 15px;
+            }
+            
+            .consent-title {
+                font-size: 1.3em;
+                margin-bottom: 15px;
+            }
+            
+            .camera-container {
+                margin: 25px 0;
+            }
+            
+            #videoElement {
+                max-width: 600px;
+                border: 3px solid #ddd;
+                border-radius: 15px;
+            }
+            
+            #countdown {
+                font-size: 5em;
+                margin: 30px 0;
+            }
+            
+            .photo-preview {
+                max-width: 400px;
+            }
+            
+            .qr-section {
+                padding: 25px;
+                margin-top: 30px;
+            }
+            
+            .qr-section img {
+                max-width: 200px;
+            }
+
+            /* Overlay selection desktop enhancements */
+            .overlay-options {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 20px;
+                margin: 25px auto;
+                max-width: 700px;
+            }
+
+            .overlay-option {
+                padding: 15px;
+            }
+
+            .overlay-preview-placeholder {
+                width: 100px;
+                height: 75px;
+                font-size: 0.8em;
+            }
+
+            .overlay-name {
+                font-size: 0.9em;
+            }
+
+            .overlay-selection {
+                margin: 25px 0;
+                padding: 20px;
+            }
+
+            .selected-overlay-preview {
+                margin: 25px auto;
+                max-width: 500px;
+            }
+        }
+
+        /* ===== LARGE DESKTOP ENHANCEMENTS ===== */
+        @media (min-width: 1200px) {
+            .screen {
+                max-width: 1000px;
+            }
+        }
+
+        /* ===== TOUCH DEVICE OPTIMIZATIONS ===== */
+        @media (hover: none) and (pointer: coarse) {
+            .btn:hover {
+                transform: none; /* Remove hover effects on touch devices */
+            }
+            
+            .star:hover {
+                transform: none;
+            }
+
+            .overlay-option:hover {
+                transform: none;
+            }
+        }
+
+        /* ===== OVERLAY SCREEN - CENTERED PHOTO PREVIEW ===== */
+        .photo-preview-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .composite-result {
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            display: none;
+            /* Center the image */
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        .processing-message {
+            text-align: center;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .processing-message p {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .overlay-action-buttons {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            width: 100%;
+        }
+
+        .use-photo-btn {
+            padding: 20px 30px;
+            font-size: 1.1em;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .retake-btn {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        /* ===== MOBILE PHOTO PREVIEW ===== */
+        @media (max-width: 767px) {
+            .composite-result {
+                max-width: 90%;
+                max-height: 300px;
+                display: block;
+                margin: 0 auto;
+            }
+            
+            .photo-preview-container {
+                margin: 15px 0;
+            }
+            
+            .use-photo-btn {
+                max-width: 100%;
+                padding: 16px 20px;
+                font-size: 1em;
+            }
+            
+            .retake-btn {
+                max-width: 100%;
+            }
+        }
+
+        /* ===== DESKTOP PHOTO PREVIEW - LARGER ===== */
+        @media (min-width: 768px) {
+            .composite-result {
+                max-width: 600px; /* Much larger for desktop */
+                max-height: 500px; /* Increased height */
+                display: block;
+                margin: 0 auto;
+            }
+            
+            .photo-preview-container {
+                margin: 25px 0;
+            }
+            
+            .use-photo-btn {
+                max-width: 500px; /* Wider button for desktop */
+                padding: 20px 40px;
+                font-size: 1.2em;
+            }
+            
+            .retake-btn {
+                max-width: 300px;
+            }
+        }
+
+        /* ===== LARGE DESKTOP - EVEN BIGGER PREVIEW ===== */
+        @media (min-width: 1200px) {
+            .composite-result {
+                max-width: 700px;
+                max-height: 550px;
+            }
+            
+            .use-photo-btn {
+                max-width: 550px;
+            }
+        }
+
+        /* Prevent horizontal scrolling */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- NEW: Responsive background system -->
+    <div class="background-container">
+        <div class="background-overlay desktop-overlay"></div>
+        <div class="background-overlay mobile-overlay"></div>
+    </div>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+        <div style="text-align: center;">
+            <h1>🌱 Welcome to the ESG Centre</h1>
+            <p style="font-size: 1.3em; color: var(--darker-green); margin-bottom: 30px;">
+                Share your feedback and watch our digital tree grow!
+            </p>
+            
+            <div style="max-width: 400px; margin: 0 auto;">
+                <button class="btn" data-next-screen style="width: 100%; padding: 20px; font-size: 1.2em;">
+                    Start Your Feedback Journey
+                </button>
+            </div>
+            
+            <div class="qr-section">
+                <h3>📱 Prefer using your phone?</h3>
+                <p>Scan this QR code to access the feedback form on your mobile device:</p>
+                <img id="qrCodeImg" src="" alt="QR Code" style="max-width: 200px; margin: 15px auto; display: block; border-radius: 10px;">
+                <p><small>Make sure you're connected to the same network as this kiosk</small></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPDATED: Consent Screen with new logic -->
+    <div id="consentScreen" class="screen">
+        <h1>🔒 Privacy & Consent</h1>
+        <p>To provide you with the best experience, we need your consent for the following:</p>
+        
+        <div class="consent-box">
+            <div class="consent-title">📷 Personal Data Consent <span class="required">*</span></div>
+            <div class="consent-checkbox">
+                <input type="checkbox" id="primaryConsent" required>
+                <div class="consent-text">
+                    <strong>I consent to ESG Centre accessing my camera to take my photograph and to collect my email address for administrative purposes and future uses related to ESG Centre services.</strong><br>
+                    I understand that my data will be stored securely and may be retained permanently unless I request otherwise.
+                </div>
+            </div>
+            <div id="consentError" class="error-message">Primary consent is required to use this service.</div>
+        </div>
+
+        <div class="consent-box">
+            <div class="consent-title">🗑️ Data Deletion (Optional)</div>
+            <div class="consent-checkbox">
+                <input type="checkbox" id="deleteAfter7Days">
+                <div class="consent-text">
+                    <strong>I do not want my data to be stored permanently. I request that my photograph and email be deleted after 7 days from the date of collection.</strong><br>
+                    If you don't check this option, your data will be stored permanently for administrative purposes.
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn" onclick="validateAndContinue()">I Consent & Continue</button>
+            <button class="btn btn-secondary" data-back-button>Back</button>
+        </div>
+    </div>
+
+    <!-- Details Screen -->
+    <div id="detailsScreen" class="screen">
+        <h1>👤 Your Details</h1>
+        
+        <div class="form-group">
+            <label>Name <span class="required">*</span></label>
+            <input type="text" id="name" required placeholder="Enter Your Name" oninput="validateName()">
+            <div class="name-validation" id="nameValidation">
+                Please enter a valid name (letters, spaces, hyphens, and apostrophes only)
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <input type="email" id="email" required placeholder="Enter Your Email Address">
+            <div class="email-validation" id="emailValidation" style="display: none; color: red; font-size: 0.9em; margin-top: 5px;">Please enter a valid email address</div>
+            <small> We'll send your RP memory photo to this email within 1 minute!</small>
+        </div>
+        
+        <div class="btn-group">
+            <button class="btn" onclick="validateDetailsAndContinue()">Next</button>
+            <button class="btn btn-secondary" data-back-button>Back</button>
+        </div>
+    </div>
+
+    <!-- Feedback Screen -->
+    <div id="feedbackScreen" class="screen">
+        <h1>💬 Your Feedback</h1>
+        <p>How was your experience at the ESG Centre?</p>
+        
+        <div class="form-group">
+            <label>Overall Rating</label>
+            <div class="rating-stars">
+                <span class="star" onclick="setRating(1)">★</span>
+                <span class="star" onclick="setRating(2)">★</span>
+                <span class="star" onclick="setRating(3)">★</span>
+                <span class="star" onclick="setRating(4)">★</span>
+                <span class="star" onclick="setRating(5)">★</span>
+            </div>
+            <div style="text-align: center; color: var(--text-light);">
+                <small>Click stars to rate your experience</small>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>Additional Comments (Optional)</label>
+            <textarea id="feedback" rows="4" placeholder="What did you enjoy most about your visit? Any suggestions for improvement?"></textarea>
+        </div>
+        
+        <div class="btn-group">
+            <button class="btn" data-next-screen>Next</button>
+            <button class="btn btn-secondary" data-back-button>Back</button>
+        </div>
+    </div>
+
+    <!-- Pledge Screen -->
+    <div id="pledgeScreen" class="screen">
+        <h1>🤝 Make a Pledge</h1>
+        <p>Commit to a sustainable action and be part of our green community!</p>
+        
+            <div class="form-group">
+        <label>Your Sustainability Pledge</label>
+        <p><small>Need inspiration? Here are some examples:</small></p>
+        <div style="margin: 8px 0; padding-left: 0; color: #666; font-size: 0.9em;">
+            <div style="display: flex; align-items: flex-start; margin-bottom: 4px;">
+                <span style="margin-right: 8px;">•</span>
+                <span>I commit to using my own reusable bags for all grocery shopping.</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; margin-bottom: 4px;">
+                <span style="margin-right: 8px;">•</span>
+                <span>I will bike, walk, or use public transport for one journey a week that I normally drive.</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; margin-bottom: 4px;">
+                <span style="margin-right: 8px;">•</span>
+                <span>I pledge to combine errands into one trip to reduce my car usage.</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; margin-bottom: 4px;">
+                <span style="margin-right: 8px;">•</span>
+                <span>I commit to turning off unnecessary lights and embracing natural light during the day.</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; margin-bottom: 4px;">
+                <span style="margin-right: 8px;">•</span>
+                <span>"I will research one brand I buy from to ensure they have sustainable practices."</span>
+            </div>
+        </div>
+        <textarea id="pledge" rows="4" ></textarea>
+    </div>
+        
+        <div class="btn-group">
+            <button class="btn" data-next-screen>Next</button>
+            <button class="btn btn-secondary" data-back-button>Back</button>
+        </div>
+    </div>
+
+    <!-- Photo Screen - UPDATED: Only camera and back button -->
+    <div id="photoScreen" class="screen">
+        <h1>📸 Photo Time!</h1>
+        <p style="text-align: center;">Get ready for your RP memory photo! We'll automatically apply the RP background and overlay.</p>
+        
+        <div class="camera-container">
+            <div id="cameraStatus" class="permission-granted" style="display: none;">
+                ✅ Camera ready - Photo will be taken automatically
+            </div>
+            
+            <video id="videoElement" autoplay playsinline></video>
+            <div id="countdown"></div>
+            <img id="photoPreview" class="photo-preview" alt="Captured photo">
+            
+            <div id="photoControls" style="width: 100%;">
+                <p style="text-align: center;">Your photo will be automatically taken with a 6-second countdown</p>
+                <button class="btn" onclick="startAutoPhotoCapture()" id="startCameraBtn" style="margin: 0 auto; display: block; max-width: 300px;">
+                    Start Camera & Take Photo
+                </button>
+            </div>
+        </div>
+        
+        <!-- NEW: Skip photo option -->
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn btn-secondary" onclick="skipPhotoProcess()" style="max-width: 300px; margin: 0 auto;">
+                Continue Without Photo
+            </button>
+        </div>
+        
+        <div class="btn-group">
+            <button class="btn btn-secondary" data-back-button>Back</button>
+        </div>
+    </div>
+
+     <!-- NEW: Overlay Screen - Choose style after photo is taken -->
+    <div id="overlayScreen" class="screen">
+        <h1>🎨 Choose Your Style</h1>
+        <p style="text-align: center;">Select your preferred background style for your RP memory photo!</p>
+        
+        <!-- Photo Preview Section - PROPERLY CENTERED -->
+        <div class="photo-preview-container">
+            <img id="processedImage" class="composite-result" alt="RP Themed Photo">
+            
+            <div id="processingMessage" class="processing-message">
+                <p>🔄 Applying RP background and overlay to your photo...</p>
+                <p><small>This will only take a moment</small></p>
+            </div>
+        </div>
+
+        <!-- Overlay Selection Section -->
+        <div class="overlay-selection">
+            <h3 style="text-align: center; margin-bottom: 20px;">Available Themes</h3>
+            
+            <div class="overlay-options" id="overlayOptions">
+                <!-- Overlay options will be loaded here dynamically -->
+            </div>
+            
+            <div class="selected-overlay-preview">
+                <p><strong>Selected: <span id="selectedOverlayName">Cute Theme</span></strong></p>
+            </div>
+        </div>
+        
+        <!-- Action Buttons - CENTERED -->
+        <div class="btn-group overlay-action-buttons" id="overlayActionButtons">
+            <button class="btn btn-success use-photo-btn" onclick="useThisPhotoAndStyle()">
+                ✅ Use This Photo & Style & Continue
+            </button>
+            <button class="btn btn-warning retake-btn" onclick="retakePhoto()">
+                🔄 Retake Photo
+            </button>
+        </div>
+    </div>
+
+    <!-- Confirmation Screen -->
+    <div id="confirmationScreen" class="screen">
+        <h1>✅ Confirm Submission</h1>
+        <p>Please review your information before submitting:</p>
+        
+        <div id="confirmationDetails" class="confirmation-details"></div>
+        
+        <div class="btn-group">
+            <button class="btn btn-success" onclick="submitFeedback()">Submit Feedback</button>
+            <button class="btn btn-secondary" data-back-button>Back</button>
+        </div>
+    </div>
+
+    <!-- Thank You Screen -->
+    <div id="thankYouScreen" class="screen">
+        <div class="thank-you-message">
+            <h1>Thank You! 🌟</h1>
+            <div style="font-size: 4em; margin: 30px 0;">🌳</div>
+            <p style="font-size: 1.3em; color: var(--darker-green);">
+                Your feedback has been recorded and a new leaf has been added to our digital tree!
+            </p>
+            
+            <div id="emailMessage" style="display: none; background: #d4edda; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <p style="color: #155724; margin: 0;">
+                    <strong>📧 Your RP memory photo has been sent to your email!</strong><br>
+                    <small>Please check your inbox within the next minute</small>
+                </p>
+            </div>
+            
+            <p>Thank you for contributing to our sustainability journey at Republic Polytechnic!</p>
+            
+            <div class="btn-group">
+                <button class="btn" onclick="resetForm()">Submit Another Feedback</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentRating = 0;
+        let stream = null;
+        let capturedPhotoData = null;
+        let processedPhotoUrl = null;
+        let selectedOverlay = 'cute';
+        let photoProcessStarted = false;
+        let deleteAfter7Days = false; // NEW: Track deletion preference
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeQRCode();
+            setRating(0);
+            // Add device detection on load
+            detectAndSetDeviceType();
+        });
+
+        // Device detection function
+        function detectAndSetDeviceType() {
+            const isMobile = window.innerWidth <= 768;
+            const deviceType = isMobile ? 'mobile' : 'desktop';
+            console.log(`📱 Device detected: ${deviceType} (screen width: ${window.innerWidth}px)`);
+            
+            // Store device type for API calls
+            window.deviceType = deviceType;
+            return deviceType;
+        }
+
+        // QR Code function
+        async function initializeQRCode() {
+            try {
+                const response = await fetch('/api/qrcode');
+                const data = await response.json();
+                if (data.qrCode) {
+                    document.getElementById('qrCodeImg').src = data.qrCode;
+                }
+            } catch (error) {
+                console.log('QR code not available:', error);
+            }
+        }
+
+        // Rating function
+        function setRating(rating) {
+            currentRating = rating;
+            window.currentRating = rating;
+            document.querySelectorAll('.star').forEach((star, index) => {
+                star.classList.toggle('active', index < rating);
+            });
+        }
+
+        // Name validation
+        function validateName() {
+            const nameInput = document.getElementById('name');
+            const validation = document.getElementById('nameValidation');
+            const nameRegex = /^[a-zA-Z0-9\s\-'.]{1,50}$/;
+            
+            if (nameInput.value.trim() && !nameRegex.test(nameInput.value.trim())) {
+                validation.style.display = 'block';
+                return false;
+            } else {
+                validation.style.display = 'none';
+                return true;
+            }
+        }
+
+        // Email validation
+        function validateEmail() {
+            const emailInput = document.getElementById('email');
+            const validation = document.getElementById('emailValidation');
+            const email = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!email) {
+                validation.textContent = 'Email address is required';
+                validation.style.display = 'block';
+                return false;
+            } else if (!emailRegex.test(email)) {
+                validation.textContent = 'Please enter a valid email address';
+                validation.style.display = 'block';
+                return false;
+            } else {
+                validation.style.display = 'none';
+                return true;
+            }
+        }
+
+        // NEW: Consent validation for new logic - FIXED VERSION
+        function validateConsent() {
+            const primaryConsent = document.getElementById('primaryConsent');
+            const consentError = document.getElementById('consentError');
+            
+            if (!primaryConsent.checked) {
+                consentError.style.display = 'block';
+                return false;
+            }
+            
+            consentError.style.display = 'none';
+            
+            // Update global deletion preference
+            const deleteCheckbox = document.getElementById('deleteAfter7Days');
+            deleteAfter7Days = deleteCheckbox.checked;
+            window.deleteAfter7Days = deleteAfter7Days;
+            
+            console.log(`🗑️ User deletion preference: ${deleteAfter7Days ? 'Delete after 7 days' : 'Permanent storage'}`);
+            
+            return true;
+        }
+
+        // NEW: Function to handle consent validation and navigation
+        function validateAndContinue() {
+            if (validateConsent()) {
+                // Use navigation system to proceed
+                if (window.navigationSystem) {
+                    window.navigationSystem.showScreen('detailsScreen');
+                }
+            }
+        }
+
+        // NEW: Function to handle details validation and navigation
+        function validateDetailsAndContinue() {
+            if (validateNameAndEmail()) {
+                // Use navigation system to proceed
+                if (window.navigationSystem) {
+                    window.navigationSystem.showScreen('feedbackScreen');
+                }
+            }
+        }
+
+        // Combined validation for name and email
+        function validateNameAndEmail() {
+            const nameValid = validateName();
+            const emailValid = validateEmail();
+            
+            if (!nameValid) {
+                document.getElementById('name').focus();
+                return false;
+            }
+            
+            if (!emailValid) {
+                document.getElementById('email').focus();
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Photo screen initialization - UPDATED FOR NEW FLOW
+        window.initializePhotoScreen = function() {
+            console.log('📸 Initializing photo screen for new flow');
+            
+            // Reset UI state
+            document.getElementById('videoElement').style.display = 'none';
+            document.getElementById('countdown').style.display = 'none';
+            document.getElementById('photoPreview').style.display = 'none';
+            document.getElementById('cameraStatus').style.display = 'none';
+            
+            document.getElementById('photoControls').style.display = 'block';
+            document.getElementById('photoControls').innerHTML = `
+                <p style="text-align: center;">Your photo will be automatically taken with a 6-second countdown</p>
+                <button class="btn" onclick="startAutoPhotoCapture()" id="startCameraBtn" style="margin: 0 auto; display: block; max-width: 300px;">
+                    Start Camera & Take Photo
+                </button>
+            `;
+            
+            // Clear any previous streams
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            
+            // Clear video element
+            const videoElement = document.getElementById('videoElement');
+            videoElement.srcObject = null;
+        }
+
+        // Show processed photo with overlay options - UPDATED FOR PROPER CENTERING
+        function showProcessedPhoto() {
+            console.log('🎨 Showing processed photo in overlay screen');
+            
+            const processedImage = document.getElementById('processedImage');
+            const processingMessage = document.getElementById('processingMessage');
+            const overlayActionButtons = document.getElementById('overlayActionButtons');
+            
+            if (processedImage && window.processedPhotoUrl) {
+                processedImage.src = window.processedPhotoUrl;
+                processedImage.style.display = 'block';
+                
+                // Force reflow to ensure centering
+                processedImage.offsetHeight;
+                
+                if (processingMessage) {
+                    processingMessage.style.display = 'none';
+                }
+                
+                if (overlayActionButtons) {
+                    overlayActionButtons.style.display = 'flex';
+                }
+                
+                // Load and display overlay options
+                loadOverlayOptions();
+                
+                console.log('✅ Processed photo displayed successfully');
+            } else {
+                console.error('❌ Could not display processed photo:', {
+                    processedImage: !!processedImage,
+                    processedPhotoUrl: !!window.processedPhotoUrl
+                });
+            }
+        }
+
+        // Load overlay options from server - UPDATED
+        async function loadOverlayOptions() {
+            try {
+                console.log('🔄 Loading overlay options from server...');
+                const response = await fetch('/api/overlays');
+                const data = await response.json();
+                
+                if (data.success && data.overlays) {
+                    console.log('✅ Overlays loaded:', data.overlays);
+                    displayOverlayOptions(data.overlays);
+                } else {
+                    console.error('❌ Failed to load overlays:', data);
+                    // Create fallback overlays
+                    createFallbackOverlays();
+                }
+            } catch (error) {
+                console.error('❌ Error loading overlays:', error);
+                // Create fallback overlays
+                createFallbackOverlays();
+            }
+        }
+
+        // Display overlay options - UPDATED
+        function displayOverlayOptions(overlays) {
+            const overlayOptions = document.getElementById('overlayOptions');
+            if (!overlayOptions) {
+                console.error('❌ overlayOptions element not found');
+                return;
+            }
+            
+            overlayOptions.innerHTML = '';
+            
+            overlays.forEach(overlay => {
+                const overlayElement = document.createElement('div');
+                overlayElement.className = `overlay-option ${overlay.id === selectedOverlay ? 'selected' : ''}`;
+                overlayElement.onclick = () => selectOverlay(overlay.id, overlay.name);
+                
+                overlayElement.innerHTML = `
+                    <div class="overlay-preview-container">
+                        <div class="overlay-preview-placeholder">
+                            ${overlay.name}
+                        </div>
+                        <div class="overlay-name">${overlay.name}</div>
+                    </div>
+                `;
+                
+                overlayOptions.appendChild(overlayElement);
+            });
+            
+            overlayOptions.style.display = 'grid';
+            
+            // Update selected overlay name display
+            const selectedOverlayObj = overlays.find(overlay => overlay.id === selectedOverlay) || overlays[0];
+            if (selectedOverlayObj) {
+                const selectedOverlayName = document.getElementById('selectedOverlayName');
+                if (selectedOverlayName) {
+                    selectedOverlayName.textContent = selectedOverlayObj.name;
+                }
+            }
+            
+            console.log('✅ Overlay options displayed');
+        }
+
+        // Fallback if overlays API fails
+        function createFallbackOverlays() {
+            console.log('🔄 Creating fallback overlays');
+            const fallbackOverlays = [
+                { id: 'cute', name: 'Cute Theme' },
+                { id: 'energy', name: 'Energy Theme' },
+                { id: 'nature', name: 'Nature Theme' },
+                { id: 'ocean', name: 'Ocean Theme' },
+                { id: 'recycle', name: 'Recycle Theme' },
+                { id: 'tech', name: 'Tech Theme' }
+            ];
+            
+            displayOverlayOptions(fallbackOverlays);
+        }
+
+        // Select an overlay and reprocess the photo - UPDATED
+        async function selectOverlay(overlayId, overlayName) {
+            console.log('🎨 Selecting overlay:', overlayId, overlayName);
+            
+            selectedOverlay = overlayId;
+            
+            // Update selected overlay name display
+            const selectedOverlayName = document.getElementById('selectedOverlayName');
+            if (selectedOverlayName) {
+                selectedOverlayName.textContent = overlayName;
+            }
+            
+            // Update overlay selection UI
+            document.querySelectorAll('.overlay-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            
+            // Show processing message
+            const processingMessage = document.getElementById('processingMessage');
+            const processedImage = document.getElementById('processedImage');
+            const overlayActionButtons = document.getElementById('overlayActionButtons');
+            
+            if (processingMessage) processingMessage.style.display = 'block';
+            if (processedImage) processedImage.style.display = 'none';
+            if (overlayActionButtons) overlayActionButtons.style.display = 'none';
+            
+            // Reprocess photo with new overlay
+            await reprocessPhotoWithNewOverlay();
+        }
+
+        // Reprocess photo with selected overlay - UPDATED
+        async function reprocessPhotoWithNewOverlay() {
+            try {
+                console.log('🔄 Reprocessing photo with overlay:', selectedOverlay);
+                
+                if (!capturedPhotoData) {
+                    throw new Error('No captured photo data available');
+                }
+                
+                const formData = new FormData();
+                formData.append('photo', capturedPhotoData, 'user-photo.jpg');
+                formData.append('temporary', 'true');
+                formData.append('overlay', selectedOverlay);
+                formData.append('deviceType', window.deviceType || 'desktop');
+
+                const response = await fetch('/api/process-photo-temporary', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    processedPhotoUrl = result.temporaryUrl;
+                    window.processedPhotoUrl = processedPhotoUrl;
+                    
+                    const processedImage = document.getElementById('processedImage');
+                    const processingMessage = document.getElementById('processingMessage');
+                    const overlayActionButtons = document.getElementById('overlayActionButtons');
+                    
+                    if (processedImage) {
+                        processedImage.src = processedPhotoUrl;
+                        processedImage.style.display = 'block';
+                    }
+                    
+                    if (processingMessage) processingMessage.style.display = 'none';
+                    if (overlayActionButtons) overlayActionButtons.style.display = 'flex';
+                    
+                    console.log('✅ Photo reprocessed with overlay:', result.overlayUsed);
+                    
+                } else {
+                    throw new Error(result.error);
+                }
+                
+            } catch (error) {
+                console.error('❌ Error reprocessing photo:', error);
+                
+                const processingMessage = document.getElementById('processingMessage');
+                if (processingMessage) {
+                    processingMessage.innerHTML = '<p style="color: red;">❌ Failed to process photo. Please try again.</p>';
+                }
+                
+                // Show buttons anyway
+                const overlayActionButtons = document.getElementById('overlayActionButtons');
+                if (overlayActionButtons) overlayActionButtons.style.display = 'flex';
+            }
+        }
+
+        // Start auto photo capture - UPDATED FOR NEW FLOW
+        async function startAutoPhotoCapture() {
+            try {
+                // Set photo process started flag
+                window.photoProcessStarted = true;
+                
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = null;
+                }
+                
+                // Clear any previous video source
+                const videoElement = document.getElementById('videoElement');
+                videoElement.srcObject = null;
+                
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 },
+                        facingMode: 'user'
+                    } 
+                });
+                
+                document.getElementById('cameraStatus').style.display = 'block';
+                document.getElementById('cameraStatus').textContent = '✅ Camera ready - Photo will be taken automatically';
+                
+                videoElement.srcObject = stream;
+                videoElement.style.display = 'block';
+                
+                // Ensure video is properly loaded and centered
+                videoElement.onloadedmetadata = function() {
+                    console.log('📹 Video dimensions:', videoElement.videoWidth, 'x', videoElement.videoHeight);
+                };
+                
+                document.getElementById('startCameraBtn').style.display = 'none';
+                document.getElementById('photoControls').innerHTML = '<p style="text-align: center;">Camera ready! Photo will be taken in 6 seconds...</p>';
+                
+                setTimeout(startCountdown, 500);
+                
+            } catch (error) {
+                console.error('Error accessing camera:', error);
+                alert('Unable to access camera. Please ensure you have granted camera permissions.');
+                window.photoProcessStarted = false;
+            }
+        }
+
+        function startCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            countdownElement.style.display = 'block';
+            
+            let countdown = 6;
+            countdownElement.textContent = countdown;
+            
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                countdownElement.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownElement.style.display = 'none';
+                    capturePhotoAutomatically();
+                }
+            }, 1000);
+        }
+
+        // Capture photo automatically - UPDATED FOR AUTO-NAVIGATION
+        function capturePhotoAutomatically() {
+            const video = document.getElementById('videoElement');
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            
+            // Set canvas to match video dimensions exactly
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            // Clear canvas and draw video frame centered
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            canvas.toBlob(async (blob) => {
+                capturedPhotoData = blob;
+                window.capturedPhotoData = blob;
+                
+                const photoPreview = document.getElementById('photoPreview');
+                photoPreview.src = URL.createObjectURL(blob);
+                photoPreview.style.display = 'block';
+                photoPreview.style.margin = '0 auto';
+                
+                video.style.display = 'none';
+                
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = null;
+                }
+                
+                // AUTO-NAVIGATE TO OVERLAY SCREEN
+                console.log('✅ Photo captured, auto-navigating to overlay screen');
+                await processPhotoWithRPTheme(blob);
+                
+            }, 'image/jpeg', 0.9);
+        }
+
+        // Process photo with RP theme - UPDATED FOR AUTO-NAVIGATION
+        async function processPhotoWithRPTheme(photoBlob) {
+            try {
+                document.getElementById('photoControls').innerHTML = '<p style="text-align: center;">🔄 Processing your photo with RP theme...</p>';
+                
+                const formData = new FormData();
+                formData.append('photo', photoBlob, 'user-photo.jpg');
+                formData.append('temporary', 'true');
+                formData.append('overlay', selectedOverlay);
+                formData.append('deviceType', window.deviceType || 'desktop');
+
+                const response = await fetch('/api/process-photo-temporary', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    capturedPhotoData = photoBlob;
+                    processedPhotoUrl = result.temporaryUrl;
+                    window.capturedPhotoData = capturedPhotoData;
+                    window.processedPhotoUrl = processedPhotoUrl;
+                    
+                    console.log('✅ Photo processed successfully:', processedPhotoUrl);
+                    console.log('🎨 Selected overlay:', selectedOverlay);
+                    
+                    // AUTO-NAVIGATE TO OVERLAY SCREEN
+                    if (window.navigateToOverlay) {
+                        console.log('🚀 Navigating to overlay screen');
+                        window.navigateToOverlay();
+                    } else {
+                        console.error('❌ navigateToOverlay function not found');
+                        // Fallback navigation
+                        if (window.navigationSystem) {
+                            window.navigationSystem.showScreen('overlayScreen');
+                        }
+                    }
+                    
+                } else {
+                    throw new Error(result.error);
+                }
+                
+            } catch (error) {
+                console.error('Error processing photo:', error);
+                alert('Failed to process photo. Please try again.');
+                // Stay on photo screen if processing fails
+                window.photoProcessStarted = false;
+                
+                // Reset photo controls
+                document.getElementById('photoControls').innerHTML = `
+                    <p style="text-align: center;">Your photo will be automatically taken with a 6-second countdown</p>
+                    <button class="btn" onclick="startAutoPhotoCapture()" id="startCameraBtn" style="margin: 0 auto; display: block; max-width: 300px;">
+                        Start Camera & Take Photo
+                    </button>
+                `;
+            }
+        }
+
+        // NEW: Use this photo and style, then continue to confirmation - UPDATED
+        function useThisPhotoAndStyle() {
+            if (!capturedPhotoData) {
+                alert('No photo data available. Please take a photo first.');
+                return;
+            }
+            
+            console.log('✅ Photo and style confirmed, proceeding to confirmation');
+            console.log('🎨 Selected overlay:', selectedOverlay, 'for device:', window.deviceType);
+            
+            // Use navigation system to proceed to confirmation
+            if (window.navigateFromOverlay) {
+                window.navigateFromOverlay();
+            } else if (window.navigationSystem) {
+                window.navigationSystem.showScreen('confirmationScreen');
+            }
+        }
+
+        // Retake photo - UPDATED FOR NEW FLOW
+        function retakePhoto() {
+            console.log('🔄 Retaking photo - returning to photo screen');
+            
+            if (processedPhotoUrl) {
+                URL.revokeObjectURL(processedPhotoUrl);
+            }
+            
+            capturedPhotoData = null;
+            processedPhotoUrl = null;
+            selectedOverlay = 'cute';
+            window.capturedPhotoData = null;
+            window.processedPhotoUrl = null;
+            window.photoProcessStarted = false;
+            
+            if (stream) {
+                stream.getTracks().forEach(track => {
+                    track.stop();
+                });
+                stream = null;
+            }
+            
+            // Navigate back to photo screen
+            if (window.navigationSystem) {
+                window.navigationSystem.showScreen('photoScreen');
+            }
+        }
+
+        // NEW: Skip photo process entirely
+        function skipPhotoProcess() {
+            console.log('⏭️ Skipping photo process');
+            
+            // Clear any photo data
+            capturedPhotoData = null;
+            processedPhotoUrl = null;
+            window.capturedPhotoData = null;
+            window.processedPhotoUrl = null;
+            window.photoProcessStarted = false;
+            
+            // Stop camera if running
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            
+            // Navigate directly to confirmation
+            if (window.skipPhotoProcess) {
+                window.skipPhotoProcess();
+            }
+        }
+
+        // UPDATED: Confirmation details to show new consent logic
+        window.updateConfirmationDetails = function(appState) {
+            const name = appState.userData.name || document.getElementById('name')?.value;
+            const email = appState.userData.email || document.getElementById('email')?.value;
+            const feedback = appState.userData.feedback || document.getElementById('feedback')?.value;
+            const pledge = appState.userData.pledge || document.getElementById('pledge')?.value;
+            const rating = appState.currentRating || currentRating;
+            
+            // Get selected overlay theme ID (only if photo was taken)
+            const selectedOverlayId = capturedPhotoData ? selectedOverlay : 'Not applicable';
+            
+            // Get deletion preference
+            const dataRetention = deleteAfter7Days ? 'Delete after 7 days' : 'Permanent storage';
+            
+            let html = `
+                <h3>Submission Details:</h3>
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Rating:</strong> ${'★'.repeat(rating)}${'☆'.repeat(5-rating)} (${rating}/5)</p>
+                ${capturedPhotoData ? `<p><strong>Theme:</strong> ${selectedOverlayId}</p>` : ''}
+                <p><strong>Data Retention:</strong> ${dataRetention}</p>
+                ${feedback ? `<p><strong>Feedback:</strong> ${feedback}</p>` : ''}
+                ${pledge ? `<p><strong>Pledge:</strong> ${pledge}</p>` : ''}
+                <p><strong>Photo:</strong> ${capturedPhotoData ? '✅ Ready to be uploaded' : '❌ Not taken'}</p>
+                <p><strong>Email Photo:</strong> ${email && capturedPhotoData ? '✅ Will be sent to your email' : '❌ No photo provided'}</p>
+                <p><strong>Primary Consent:</strong> ✅ Given</p>
+                ${capturedPhotoData ? '<p><small>💡 You can go back to change the theme if needed</small></p>' : ''}
+            `;
+            
+            document.getElementById('confirmationDetails').innerHTML = html;
+        }
+
+        // UPDATED: Submit feedback with new consent logic
+        async function submitFeedback() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const feedback = document.getElementById('feedback').value;
+            const pledge = document.getElementById('pledge').value;
+            
+            if (!name || !name.trim()) {
+                alert('Please enter your name');
+                return;
+            }
+            
+            if (!validateName()) {
+                alert('Please enter a valid name');
+                return;
+            }
+            
+            const submitBtn = document.querySelector('#confirmationScreen button');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+            
+            try {
+                let finalPhotoUrl = null;
+                
+                if (capturedPhotoData) {
+                    submitBtn.textContent = '📤 Uploading Photo...';
+                    
+                    const formData = new FormData();
+                    formData.append('photo', capturedPhotoData, 'user-photo.jpg');
+                    formData.append('userName', name.trim());
+                    formData.append('overlay', selectedOverlay);
+                    formData.append('deviceType', window.deviceType || 'desktop');
+                    
+                    const photoResponse = await fetch('/api/upload-photo', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const photoResult = await photoResponse.json();
+                    
+                    if (!photoResult.success) {
+                        throw new Error('Failed to upload photo: ' + photoResult.error);
+                    }
+                    
+                    finalPhotoUrl = photoResult.compositeImage;
+                    console.log('✅ Photo uploaded to server with overlay:', selectedOverlay, 'for device:', photoResult.deviceType);
+                } else {
+                    console.log('ℹ️ No photo taken - proceeding without photo');
+                }
+                
+                submitBtn.textContent = 'Saving Feedback...';
+                
+                // UPDATED: Include deleteAfter7Days in the submission
+                const response = await fetch('/api/feedback', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify({
+                        name: name.trim(),
+                        email: email ? email.trim() : '',
+                        rating: currentRating,
+                        feedback: feedback,
+                        pledge: pledge,
+                        consent: 'true', // Primary consent is always true (required)
+                        deleteAfter7Days: deleteAfter7Days ? 'true' : 'false', // NEW: Pass deletion preference
+                        photoUrl: finalPhotoUrl
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || `Server error: ${response.status}`);
+                }
+                
+                if (result.success) {
+                    console.log('✅ Feedback submitted successfully' + (capturedPhotoData ? ' with photo' : ' without photo'));
+                    console.log(`🗑️ Data retention: ${result.dataRetention}`);
+                    
+                    if (window.navigationSystem) {
+                        window.navigationSystem.showScreen('thankYouScreen');
+                    }
+                    
+                    if (email && capturedPhotoData) {
+                        document.getElementById('emailMessage').style.display = 'block';
+                    }
+                    
+                } else {
+                    throw new Error(result.error || 'Unknown error occurred');
+                }
+                
+            } catch (error) {
+                console.error('❌ Error submitting feedback:', error);
+                alert('Error submitting feedback: ' + error.message);
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        // UPDATED: Reset form to include new consent logic
+        function resetForm() {
+            if (processedPhotoUrl) {
+                URL.revokeObjectURL(processedPhotoUrl);
+            }
+            
+            // Reset overlay selection to default
+            selectedOverlay = 'cute';
+            window.photoProcessStarted = false;
+            
+            // Reset deletion preference
+            deleteAfter7Days = false;
+            window.deleteAfter7Days = false;
+            
+            // Rest of resetForm function
+            capturedPhotoData = null;
+            processedPhotoUrl = null;
+            window.capturedPhotoData = null;
+            window.processedPhotoUrl = null;
+            
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            
+            // Reset consent checkboxes
+            document.getElementById('primaryConsent').checked = false;
+            document.getElementById('deleteAfter7Days').checked = false;
+            
+            // Use navigation system reset
+            if (window.navigationSystem) {
+                window.navigationSystem.resetApp();
+            } else {
+                // Fallback to manual reset
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('feedback').value = '';
+                document.getElementById('pledge').value = '';
+                
+                currentRating = 0;
+                setRating(0);
+                
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                document.getElementById('welcomeScreen').classList.add('active');
+            }
+        }
+
+        // Mobile detection and enhancements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if mobile device
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                document.body.classList.add('mobile-device');
+                console.log('📱 Mobile device detected - applying optimizations');
+            } else {
+                document.body.classList.add('desktop-device');
+                console.log('🖥️ Desktop device detected');
+            }
+            
+            // Initialize your existing functionality
+            initializeQRCode();
+            setRating(0);
+        });
+
+        // Add resize listener to update device type if window size changes
+        window.addEventListener('resize', function() {
+            const previousDeviceType = window.deviceType;
+            const newDeviceType = detectAndSetDeviceType();
+            
+            if (previousDeviceType !== newDeviceType) {
+                console.log(`🔄 Device type changed from ${previousDeviceType} to ${newDeviceType}`);
+            }
+        });
+    </script>
+
+</body>
+</html>
