@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Kiosk Admin</title>
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen">
+        <div class="login-container">
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--text-dark);">Admin Login</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 16px;">
+                    Login
+                </button>
+            </form>
+            
+            <div id="loginError" style="color: #e74c3c; margin-top: 15px; text-align: center; display: none;"></div>
+            
+            <div class="test-accounts">
+                <h4>Test Accounts:</h4>
+                <p><strong>System Admin:</strong> systemadmin / SystemAdmin123!</p>
+                <p><strong>IT Admin:</strong> admin / admin123</p>
+                <p><strong>IT Staff:</strong> staff / staff123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Admin Panel -->
+    <div id="adminPanel" class="hidden">
+        <div class="header">
+            <h1>Feedback Kiosk Admin Panel</h1>
+            <div class="user-info">
+                <div>
+                    Welcome, <strong id="username"></strong><span id="userRole" class="role-badge"></span>
+                    <div class="access-log" id="lastLogin"></div>
+                </div>
+                <button class="btn btn-secondary" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-tab="dashboard">📊 Dashboard</div>
+            <div class="nav-tab" data-tab="feedback">💬 Feedback Data</div>
+            <div class="nav-tab system-admin-only" data-tab="overlays">🎨 Overlay Management</div>
+            <div class="nav-tab system-admin-only" data-tab="users">👥 User Management</div>
+            <div class="nav-tab system-admin-only" data-tab="audit">📋 Audit Logs</div>
+            <div class="nav-tab" data-tab="tree">🌳 Digital Tree</div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h2>System Overview</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalVisitors">0</div>
+                    <div class="stat-label">Total Visitors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="todayVisitors">0</div>
+                    <div class="stat-label">Today's Visitors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalFeedback">0</div>
+                    <div class="stat-label">Feedback Submissions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgRating">0.0</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="photoConsentRate">0%</div>
+                    <div class="stat-label">Photo Consent Rate</div>
+                </div>
+            </div>
+            
+            <div class="toolbar">
+                <button class="btn btn-primary" id="refreshDashboardBtn">
+                    🔄 Refresh Data
+                </button>
+                <div class="filters">
+                    <span id="lastUpdated">Last updated: -</span>
+                </div>
+            </div>
+            
+            <div id="dashboardLoading" class="loading">
+                <div>Loading dashboard data...</div>
+            </div>
+        </div>
+
+        <!-- Feedback Data Tab -->
+        <div id="feedback" class="tab-content">
+            <h2>Visitor Feedback</h2>
+            
+            <!-- Download Buttons -->
+            <div class="download-buttons" id="downloadButtons" style="display: none;">
+                <button class="download-btn excel" id="downloadExcelBtn">
+                    📊 Download Excel Data
+                </button>
+                <button class="download-btn photos" id="downloadPhotosBtn">
+                    📸 Download All Photos
+                </button>
+            </div>
+            
+            <div class="toolbar">
+                <input type="text" id="searchFeedback" placeholder="Search by name, email, or comments..." class="search-box">
+                <button class="btn btn-primary" id="refreshFeedbackBtn">
+                    🔄 Refresh Data
+                </button>
+                <div class="filters">
+                    <span id="feedbackCount">Loading...</span>
+                </div>
+            </div>
+            
+            <div id="feedbackLoading" class="loading">Loading feedback data...</div>
+            <div id="feedbackError" class="error" style="display: none;"></div>
+            
+            <div style="overflow-x: auto;">
+                <table id="feedbackTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Visits</th>
+                            <th>Rating</th>
+                            <th>Feedback</th>
+                            <th>Pledge</th>
+                            <th>Photo</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feedbackTableBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="noFeedbackData" class="no-data" style="display: none;">
+                No feedback data available yet. Submit some feedback through the kiosk first.
+            </div>
+        </div>
+
+        <!-- Overlay Management Tab -->
+        <div id="overlays" class="tab-content">
+            <h2>🎨 Overlay Management</h2>
+            <p style="color: var(--text-light); margin-bottom: 20px;">
+                System Administrator functions - Manage photo overlay themes for the kiosk
+            </p>
+            
+            <div class="toolbar">
+                <button class="btn btn-primary" id="refreshOverlaysBtn">
+                    🔄 Refresh Overlays
+                </button>
+                <button class="btn btn-success" id="addOverlayBtn" style="display: none;">
+                    ➕ Add New Overlay
+                </button>
+                <div class="filters">
+                    <span id="overlaysCount">Loading...</span>
+                </div>
+            </div>
+
+            <div id="maxOverlayWarning" class="max-overlay-warning" style="display: none;">
+                <strong>⚠️ Maximum Overlays Reached</strong><br>
+                You have reached the maximum limit of 6 overlays. Please delete an existing overlay before adding a new one.
+            </div>
+            
+            <div id="overlaysLoading" class="loading">Loading overlay data...</div>
+            <div id="overlaysError" class="error" style="display: none;"></div>
+            
+            <div id="overlaysList">
+                <!-- Overlay cards will be populated here -->
+            </div>
+            
+            <div id="noOverlaysData" class="no-data" style="display: none;">
+                No overlays found in the database.
+            </div>
+        </div>
+
+        <!-- User Management Tab -->
+        <div id="users" class="tab-content">
+            <h2>Admin User Management</h2>
+            <p style="color: var(--text-light); margin-bottom: 20px;">
+                System Administrator functions - Manage admin users and permissions
+            </p>
+            
+            <div class="toolbar">
+                <input type="text" id="searchUsers" placeholder="Search by username, name, or department..." class="search-box">
+                <button class="btn btn-primary" id="refreshUsersBtn">
+                    🔄 Refresh Data
+                </button>
+                <button class="btn btn-success" id="addUserBtn" style="display: none;">
+                    ➕ Add New User
+                </button>
+                <div class="filters">
+                    <span id="usersCount">Loading...</span>
+                </div>
+            </div>
+            
+            <div id="usersLoading" class="loading">Loading user data...</div>
+            <div id="usersError" class="error" style="display: none;"></div>
+            
+            <div style="overflow-x: auto;">
+                <table id="usersTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="noUsersData" class="no-data" style="display: none;">
+                No admin users found in the database.
+            </div>
+        </div>
+
+        <!-- Audit Logs Tab -->
+        <div id="audit" class="tab-content">
+            <h2>📋 System Audit Logs</h2>
+            <p style="color: var(--text-light); margin-bottom: 20px;">
+                System Administrator functions - View system activity and security logs
+            </p>
+            
+            <div class="toolbar">
+                <input type="text" id="searchLogs" placeholder="Search logs..." style="padding: 8px; width: 300px; margin-right: 10px;">
+                <button class="btn btn-primary" id="refreshAuditLogsBtn">
+                    🔄 Refresh Logs
+                </button>
+                <button class="btn btn-success" id="exportAuditLogsBtn" style="margin-left: 10px;">
+                    📤 Export CSV
+                </button>
+                <button class="btn btn-warning" id="triggerCleanupBtn">
+                    🗑️ Cleanup Now (Test)
+                </button>
+                <button class="btn btn-info" id="checkCleanupStatusBtn">
+                    🔍 Check Cleanup Status
+                </button>
+                <div class="filters">
+                    <select id="logTypeFilter" style="padding: 8px; margin-right: 10px;">
+                        <option value="all">All Logs</option>
+                        <option value="photo">Photo Uploads</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="email">Email</option>
+                        <option value="error">Errors</option>
+                        <option value="system">System</option>
+                    </select>
+                    <input type="date" id="logDateFilter" style="padding: 8px;">
+                    <span id="logsCount">Loading...</span>
+                </div>
+            </div>
+            
+            <!-- Tabs for Audit Logs -->
+            <div style="margin-bottom: 20px;">
+                <button class="admin-tab active" data-tab="audit-logs">Audit Logs</button>
+                <button class="admin-tab" data-tab="detailed-logs">Detailed Logs</button>
+                <button class="admin-tab" data-tab="system-info">System Info</button>
+            </div>
+            
+            <!-- Audit Logs Content -->
+            <div id="audit-logs-tab" class="admin-tab-content active">
+                <div id="auditLogsList" style="max-height: 600px; overflow-y: auto;">
+                    <!-- Audit logs will be populated here -->
+                </div>
+            </div>
+            
+            <!-- Detailed Logs Content -->
+            <div id="detailed-logs-tab" class="admin-tab-content">
+                <div class="toolbar">
+                    <button class="btn btn-primary" id="loadDetailedLogsBtn">
+                        Load Detailed Logs
+                    </button>
+                    <button class="btn btn-danger" id="clearAuditLogsBtn" style="margin-left: 10px;">
+                        🗑️ Clear Logs
+                    </button>
+                </div>
+                <div id="detailedLogsView" class="log-viewer">
+                    <!-- Detailed logs will appear here -->
+                </div>
+            </div>
+            
+            <!-- System Info Content -->
+            <div id="system-info-tab" class="admin-tab-content">
+                <div id="systemInfo" style="background: #f8f9fa; padding: 15px; border-radius: 5px;">
+                    <!-- System info will be populated here -->
+                </div>
+            </div>
+            
+            <div id="auditLoading" class="loading">Loading audit logs...</div>
+            <div id="auditError" class="error" style="display: none;"></div>
+        </div>
+
+        <!-- Digital Tree Tab -->
+        <div id="tree" class="tab-content">
+            <h2>Digital Tree Data</h2>
+            
+            <div class="toolbar">
+                <button class="btn btn-primary" id="refreshTreeBtn">
+                    🔄 Refresh Tree Data
+                </button>
+                <div class="filters">
+                    <span id="treeStats">Loading...</span>
+                </div>
+            </div>
+            
+            <div id="treeLoading" class="loading">Loading tree data...</div>
+            <div id="treeData">
+                <!-- Tree data will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>✏️ Edit Feedback Record</h3>
+            <form id="editForm">
+                <div class="form-group">
+                    <label>Name:</label>
+                    <input type="text" id="editName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="editEmail" name="email" readonly 
+                           style="background-color: #f8f9fa; color: #6c757d; cursor: not-allowed; border: 1px solid #ced4da; padding: 12px; border-radius: 8px; width: 100%;">
+                    <small style="color: var(--text-light); display: block; margin-top: 5px;">
+                        <i class="fas fa-lock"></i> Email cannot be edited (encrypted for privacy)
+                    </small>
+                </div>
+                <div class="form-group">
+                    <label>Rating:</label>
+                    <select id="editRating" name="rating" style="padding: 12px; border-radius: 8px; width: 100%; border: 2px solid #e0e0e0;">
+                        <option value="1">1 Star</option>
+                        <option value="2">2 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="5">5 Stars</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Feedback:</label>
+                    <textarea id="editFeedback" name="feedback" rows="4" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Pledge:</label>
+                    <textarea id="editPledge" name="pledge" rows="3" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;"></textarea>
+                </div>
+                <input type="hidden" id="editRecordId">
+                <div class="form-group" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-success">Update Record</button>
+                    <button type="button" class="btn btn-danger" id="deleteRecordBtn">Delete Record</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Password Verification Modal for Email and Photo Decryption -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="passwordModalTitle">🔒 Verify Identity</h3>
+            <div class="password-modal-info">
+                <i class="fas fa-info-circle"></i>
+                <span id="passwordModalMessage">For security reasons, you need to verify your identity.</span>
+            </div>
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label>Your Password:</label>
+                    <input type="password" id="adminPassword" placeholder="Enter your admin password" required>
+                </div>
+                <div style="font-size: 0.9em; color: #666; margin-bottom: 15px;">
+                    <i class="fas fa-shield-alt"></i>
+                    This action will be logged for security auditing.
+                </div>
+                <div class="form-group" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-success" id="passwordSubmitBtn">Verify</button>
+                    <button type="button" class="btn btn-secondary" id="cancelPasswordBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div id="downloadModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="downloadModalTitle">🔒 Verify Identity to Download</h3>
+            <div class="password-modal-info">
+                <i class="fas fa-info-circle"></i>
+                <span id="downloadModalMessage">For security reasons, you need to verify your identity to download this data.</span>
+            </div>
+            <form id="downloadForm">
+                <div class="form-group">
+                    <label>Your Password:</label>
+                    <input type="password" id="downloadPassword" placeholder="Enter your admin password" required>
+                </div>
+                <div style="font-size: 0.9em; color: #666; margin-bottom: 15px;">
+                    <i class="fas fa-shield-alt"></i>
+                    This download action will be logged for security auditing.
+                </div>
+                <div class="form-group" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-success" id="downloadSubmitBtn">Verify & Download</button>
+                    <button type="button" class="btn btn-secondary" id="cancelDownloadBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Photo Display Modal -->
+    <div id="photoModal" class="modal">
+        <div class="modal-content photo-modal-content">
+            <span class="close">&times;</span>
+            <h3>🖼️ View Photo</h3>
+            <div class="photo-display-container">
+                <img id="photoDisplay" src="" alt="User Photo" style="display: none;">
+                <div id="photoLoading" class="loading">Loading photo...</div>
+                <div id="photoError" class="error" style="display: none;"></div>
+                <div class="photo-info" id="photoInfo" style="display: none;">
+                    <h4>Photo Information</h4>
+                    <p><strong>User:</strong> <span id="photoUserName"></span></p>
+                    <p><strong>Date:</strong> <span id="photoDate"></span></p>
+                    <p><strong>Viewed by:</strong> <span id="photoViewedBy"></span></p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secondary" id="closePhotoBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit User Modal -->
+    <div id="userModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="userModalTitle">👥 Add New Admin User</h3>
+            <form id="userForm">
+                <div class="form-group">
+                    <label>Username:</label>
+                    <input type="text" id="userUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="userPassword" name="password" required>
+                    <small style="color: var(--text-light);">Minimum 6 characters</small>
+                </div>
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" id="userFullName" name="full_name" required>
+                </div>
+                <div class="form-group">
+                    <label>Role:</label>
+                    <select id="userRole" name="role" required>
+                        <option value="">Select a role</option>
+                        <option value="system_admin">System Administrator</option>
+                        <option value="it_admin">IT Administrator</option>
+                        <option value="it_staff" selected>IT Staff</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Department:</label>
+                    <input type="text" id="userDepartment" name="department" value="IT">
+                </div>
+                <div class="form-group">
+                    <label>Status:</label>
+                    <select id="userStatus" name="is_active">
+                        <option value="1">Active</option>
+                        <option value="0">Inactive</option>
+                    </select>
+                </div>
+                <input type="hidden" id="userId">
+                <div class="form-group" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-success" id="userSubmitBtn">Add User</button>
+                    <button type="button" class="btn btn-danger" id="deleteUserBtn" style="display: none;">Delete User</button>
+                    <button type="button" class="btn btn-secondary" id="cancelUserBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Overlay Modal -->
+    <div id="overlayModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="overlayModalTitle">🎨 Add New Overlay</h3>
+            <form id="overlayForm">
+                <div class="form-group">
+                    <label>Display Name:</label>
+                    <input type="text" id="overlayDisplayName" name="display_name" required placeholder="e.g., Summer Theme">
+                    <small style="color: var(--text-light);">This is the name users will see</small>
+                </div>
+                <div class="form-group">
+                    <label>Theme ID:</label>
+                    <input type="text" id="overlayThemeId" name="theme_id" required placeholder="e.g., summer" pattern="[a-z0-9]+" title="Lowercase letters and numbers only, no spaces">
+                    <small style="color: var(--text-light);">Lowercase letters and numbers only, no spaces. This will be used for filenames.</small>
+                </div>
+                
+                <div class="file-upload-group">
+                    <label>Desktop Overlay File (PNG):</label>
+                    <input type="file" id="overlayDesktopFile" name="desktop_file" accept=".png" required>
+                    <small style="color: var(--text-light);">PNG file for desktop devices (1920x1080 recommended)</small>
+                </div>
+                
+                <div class="file-upload-group">
+                    <label>Mobile Overlay File (PNG):</label>
+                    <input type="file" id="overlayMobileFile" name="mobile_file" accept=".png" required>
+                    <small style="color: var(--text-light);">PNG file for mobile devices (1080x1350 recommended)</small>
+                </div>
+
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <strong>⚠️ Important:</strong>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li>Both desktop and mobile files are required</li>
+                        <li>Only PNG files are accepted</li>
+                        <li>Files will be automatically named: <code>[theme_id]ThemeDesktop.png</code> and <code>[theme_id]ThemeMobile.png</code></li>
+                        <li>Maximum 6 overlays allowed</li>
+                    </ul>
+                </div>
+                
+                <input type="hidden" id="overlayId">
+                <div class="form-group" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-success" id="overlaySubmitBtn">Add Overlay</button>
+                    <button type="button" class="btn btn-danger" id="deleteOverlayBtn" style="display: none;">Delete Overlay</button>
+                    <button type="button" class="btn btn-secondary" id="cancelOverlayBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Overlay Details Modal -->
+    <div id="editOverlayModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>✏️ Edit Overlay Details</h3>
+            <form id="editOverlayForm">
+                <div class="form-group">
+                    <label>Display Name:</label>
+                    <input type="text" id="editOverlayDisplayName" name="display_name" required>
+                </div>
+                <div class="form-group">
+                    <label>Display Order:</label>
+                    <input type="number" id="editOverlayDisplayOrder" name="display_order" min="1" max="6" required>
+                    <small style="color: var(--text-light);">Determines the order in which overlays appear (1-6)</small>
+                </div>
+                <input type="hidden" id="editOverlayId">
+                <div class="form-group" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-success" id="updateOverlayBtn">Update Overlay</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditOverlayBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Load JavaScript modules -->
+    <script type="module" src="/admin/js/admin-core.js"></script>
+</body>
+</html>
